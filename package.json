@@ -1,0 +1,31 @@
+{
+  "name": "laravel-best-practices",
+  "version": "1.0.0",
+  "description": "Laravel best practices with good vs bad code examples for Laravel 12 and 13: controllers, validation, Eloquent, performance, security, testing, APIs, queues, config, Blade, naming and code style.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs && node scripts/lint-php.mjs",
+    "check": "node scripts/check.mjs",
+    "lint:php": "node scripts/lint-php.mjs"
+  },
+  "keywords": [
+    "laravel",
+    "laravel-best-practices",
+    "php",
+    "best-practices",
+    "clean-code",
+    "eloquent",
+    "laravel-12",
+    "laravel-13"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "(CC-BY-4.0 AND MIT)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/laravel-best-practices.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
