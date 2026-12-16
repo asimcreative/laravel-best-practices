@@ -35,7 +35,7 @@ Optional short note after the examples.
 
 Guidelines:
 
-- Target **Laravel 12 and 13** and PHP 8.2+. If a feature is only available from a specific version, say so.
+- Target **Laravel 12 and 13** and PHP 8.3+ (Laravel 13's minimum; Laravel 12 also runs on 8.2). If a feature is only available from a specific version, say so.
 - Keep examples short. Show only the method or lines that matter and name the file in a comment when it helps (`// app/Models/Post.php`).
 - Every `php` block must be valid PHP: a complete file, one or more methods, statements, or array entries.
 - Prefer built-in Laravel features over packages. If a package is the standard solution, name it without a version-specific install guide.

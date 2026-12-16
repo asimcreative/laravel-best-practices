@@ -5,11 +5,15 @@
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 [![Laravel 12 | 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs)
-[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4.svg?logo=php&logoColor=white)](https://laravel.com/docs/13.x/upgrade)
 [![Practices: 74](https://img.shields.io/badge/practices-74-success.svg)](#table-of-contents)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Covers architecture and controllers, validation and Form Requests, Eloquent and database design, performance, security, testing, REST APIs, queues and jobs, configuration and `.env`, Blade and frontend, naming conventions and code style. The examples use the current Laravel application structure (middleware, exceptions and routing configured in `bootstrap/app.php`) and modern PHP: enums, readonly properties, constructor promotion and `match`.
+
+**PHP version:** Laravel 13 needs PHP 8.3 or newer and Laravel 12 needs PHP 8.2 or newer, so PHP 8.3+ covers both. The code blocks are syntax-checked with `php -l` on PHP 8.3.
+
+> **Looking for alexeymezenin/laravel-best-practices?** That is a different, much older and more widely used project with a similar name. This guide is independent and not affiliated with it. See [See also](#see-also).
 
 ## Table of contents
 
@@ -20,6 +24,7 @@ Covers architecture and controllers, validation and Form Requests, Eloquent and 
 - [How to use this guide](#how-to-use-this-guide)
 - [Checks](#checks)
 - [Contributing](#contributing)
+- [See also](#see-also)
 - [License](#license)
 - [Author](#author)
 
@@ -192,6 +197,12 @@ npm test
 ## Contributing
 
 Corrections, better examples and new practices are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the Rule / Why / Bad / Good format, target Laravel 12 and 13, link to the official documentation when you correct something, and run `npm test` before opening a pull request.
+
+## See also
+
+- [alexeymezenin/laravel-best-practices](https://github.com/alexeymezenin/laravel-best-practices): the well-known list of Laravel good and bad practices, with many community translations. It existed long before this repository and is much more widely used.
+
+The two share a similar name and topic, but this repository is an independent guide with its own text, structure and examples. It is not a fork, translation or continuation of that project, and it is not affiliated with or endorsed by its author.
 
 ## License
 
