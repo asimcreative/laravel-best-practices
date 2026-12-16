@@ -3,6 +3,16 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-16
+
+### Fixed
+
+- The PHP badge said 8.2+, but Laravel 13, which this guide targets, needs PHP 8.3 or newer. The badge now says 8.3+, and the README explains the PHP requirement for Laravel 12 and 13. CONTRIBUTING says the same.
+
+### Changed
+
+- README: added a "See also" section and a short note near the top that acknowledge [alexeymezenin/laravel-best-practices](https://github.com/alexeymezenin/laravel-best-practices), the older and better-known project with a similar name, and state that this guide is independent and not affiliated with it.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
