@@ -256,7 +256,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
-    // ->withRouting(...) and ->withMiddleware(...) as generated
+    // ->withRouting(...) and ->withMiddleware(...) as in the default file
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->shouldRenderJsonWhen(function (Request $request, Throwable $e) {
             return $request->is('api/*') || $request->expectsJson();

@@ -10,7 +10,7 @@ Laravel protects you from many attacks by default (CSRF tokens, escaped Blade ou
 - [28. Escape output in Blade and never print raw user input](#28-escape-output-in-blade-and-never-print-raw-user-input)
 - [29. Use parameter bindings in raw SQL](#29-use-parameter-bindings-in-raw-sql)
 - [30. Authorize every action with policies](#30-authorize-every-action-with-policies)
-- [31. Validate file uploads and store them with generated names](#31-validate-file-uploads-and-store-them-with-generated-names)
+- [31. Validate file uploads and store them under random names](#31-validate-file-uploads-and-store-them-under-random-names)
 - [32. Rate limit login and other sensitive endpoints](#32-rate-limit-login-and-other-sensitive-endpoints)
 - [33. Use signed URLs for links that must not be tampered with](#33-use-signed-urls-for-links-that-must-not-be-tampered-with)
 
@@ -59,7 +59,7 @@ $user->forceFill(['is_admin' => true])->save();
 
 ### 28. Escape output in Blade and never print raw user input
 
-**Rule:** Print data with `{{ }}`, which escapes HTML. Use `{!! !!}` only for HTML you generated or sanitised yourself, never for raw user input.
+**Rule:** Print data with `{{ }}`, which escapes HTML. Use `{!! !!}` only for HTML you built or sanitised yourself, never for raw user input.
 
 **Why:** `{!! $comment->body !!}` renders whatever the user typed, including `<script>` tags. That is a stored XSS vulnerability: the attacker's script runs in the browser of every visitor, including admins.
 
@@ -185,9 +185,9 @@ Laravel discovers the policy automatically when it follows the naming convention
 
 ---
 
-### 31. Validate file uploads and store them with generated names
+### 31. Validate file uploads and store them under random names
 
-**Rule:** Validate the type and size of every upload, store files with a generated name, and keep private files on a non-public disk.
+**Rule:** Validate the type and size of every upload, store files under a random name, and keep private files on a non-public disk.
 
 **Why:** Trusting the client's file name and extension lets attackers upload a `shell.php` into your public folder or overwrite another user's file. Private documents stored in `public/` can be downloaded by anyone who guesses the URL.
 
@@ -207,7 +207,7 @@ $request->validate([
     'document' => ['required', File::types(['pdf'])->max(5 * 1024)],
 ]);
 
-// Public file, unique generated name, on the "public" disk:
+// Public file, unique random name, on the "public" disk:
 $avatarPath = $request->file('avatar')->store('avatars', 'public');
 
 // Private file on the default "local" disk (storage/app/private in new apps):

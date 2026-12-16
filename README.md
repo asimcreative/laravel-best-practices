@@ -103,7 +103,7 @@ The PHP examples are short and focused. Snippets that show a single method belon
 - [28. Escape output in Blade and never print raw user input](docs/05-security.md#28-escape-output-in-blade-and-never-print-raw-user-input)
 - [29. Use parameter bindings in raw SQL](docs/05-security.md#29-use-parameter-bindings-in-raw-sql)
 - [30. Authorize every action with policies](docs/05-security.md#30-authorize-every-action-with-policies)
-- [31. Validate file uploads and store them with generated names](docs/05-security.md#31-validate-file-uploads-and-store-them-with-generated-names)
+- [31. Validate file uploads and store them under random names](docs/05-security.md#31-validate-file-uploads-and-store-them-under-random-names)
 - [32. Rate limit login and other sensitive endpoints](docs/05-security.md#32-rate-limit-login-and-other-sensitive-endpoints)
 - [33. Use signed URLs for links that must not be tampered with](docs/05-security.md#33-use-signed-urls-for-links-that-must-not-be-tampered-with)
 

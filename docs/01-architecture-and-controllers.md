@@ -260,7 +260,7 @@ class InvoiceController extends Controller
 {
     public function send(Invoice $invoice)
     {
-        $sms = new SmsClient('hard-coded-api-key', 'https://api.example-sms.com');
+        $sms = new SmsClient('hard-coded-api-key', 'https://sms.example.com');
         $sms->send($invoice->customer->phone, "Invoice {$invoice->number} is ready.");
 
         return back();

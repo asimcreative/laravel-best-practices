@@ -57,7 +57,7 @@ Mailables and notifications that implement `ShouldQueue` are queued automaticall
 
 ### 47. Pass models or IDs to jobs, not large payloads
 
-**Rule:** Give a job the Eloquent model (with the `SerializesModels` trait, which Laravel's generated jobs include through `Queueable`) or its ID, not big arrays, file contents or whole collections.
+**Rule:** Give a job the Eloquent model (with the `SerializesModels` trait, which jobs created with `make:job` include through `Queueable`) or its ID, not big arrays, file contents or whole collections.
 
 **Why:** Everything you pass to the constructor is serialized into the queue payload. Large payloads slow the queue down, can exceed size limits (for example on SQS), and contain stale data by the time the job runs. A serialized model is stored as its class and ID and re-fetched fresh from the database when the job runs.
 

@@ -35,7 +35,7 @@ return [
     // ...
     'sms' => [
         'key' => env('SMS_API_KEY'),
-        'url' => env('SMS_API_URL', 'https://api.example-sms.com'),
+        'url' => env('SMS_API_URL', 'https://sms.example.com'),
     ],
 ];
 ```
@@ -72,7 +72,7 @@ APP_DEBUG=true
 APP_URL=http://localhost
 
 SMS_API_KEY=
-SMS_API_URL=https://api.example-sms.com
+SMS_API_URL=https://sms.example.com
 ```
 
 ```bash

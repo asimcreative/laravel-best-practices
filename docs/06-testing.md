@@ -202,14 +202,14 @@ public function test_exchange_rate_is_saved(): void
     Http::preventStrayRequests();
 
     Http::fake([
-        'api.example-rates.com/*' => Http::response(['base' => 'USD', 'rates' => ['PKR' => 280.5]]),
+        'rates.example.com/*' => Http::response(['base' => 'USD', 'rates' => ['PKR' => 280.5]]),
     ]);
 
     $this->artisan('rates:sync')->assertSuccessful();
 
     $this->assertDatabaseHas('exchange_rates', ['currency' => 'PKR']);
 
-    Http::assertSent(fn ($request) => str_contains($request->url(), 'api.example-rates.com'));
+    Http::assertSent(fn ($request) => str_contains($request->url(), 'rates.example.com'));
 }
 ```
 
