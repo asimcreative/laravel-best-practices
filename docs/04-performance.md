@@ -292,7 +292,7 @@ php artisan migrate --force
 php artisan optimize
 ```
 
-After `config:cache` (part of `optimize`), `env()` returns `null` outside config files. See [practice 59](09-config-and-env.md#59-only-call-env-inside-config-files).
+After `config:cache` (part of `optimize`), `env()` returns `null` outside config files. See [practice 52](09-config-and-env.md#52-only-call-env-inside-config-files).
 
 ---
 
