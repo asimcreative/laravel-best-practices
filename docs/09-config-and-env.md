@@ -95,10 +95,14 @@ If a secret was ever committed, removing the file is not enough: rotate the secr
 
 ```php
 // config/services.php
-'stripe' => [
-    'secret' => env('STRIPE_SECRET', 'sk_live_51H...'), // real secret committed as a default
-],
+return [
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET', 'sk_live_51H...'), // real secret committed as a default
+    ],
+];
+```
 
+```php
 // app/Http/Controllers/ContactController.php
 Mail::to('owner@example.com')->send(new ContactMessage($data));
 
