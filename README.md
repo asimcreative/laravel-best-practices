@@ -1,14 +1,10 @@
 # Laravel Best Practices: Good vs Bad Code Examples
 
-**74 practical Laravel best practices for Laravel 12 and Laravel 13**, each with the rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example you can copy into your project.
+Laravel Best Practices is a free, open-source guide for Laravel developers with **74 practical Laravel best practices for Laravel 12 and Laravel 13**, each with the rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example you can copy into your project. Written by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml)
-[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
-[![Laravel 12 | 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs)
-[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4.svg?logo=php&logoColor=white)](https://laravel.com/docs/13.x/upgrade)
-[![Practices: 74](https://img.shields.io/badge/practices-74-success.svg)](#table-of-contents)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+**Start reading:** [Architecture and Controllers](docs/01-architecture-and-controllers.md) · **All practices:** [one-line list](#all-74-laravel-best-practices)
+
+[![CI](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml) [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE) [![Laravel 12 | 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs) [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4.svg?logo=php&logoColor=white)](https://laravel.com/docs/13.x/upgrade) [![Practices: 74](https://img.shields.io/badge/practices-74-success.svg)](#table-of-contents) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Covers architecture and controllers, validation and Form Requests, Eloquent and database design, performance, security, testing, REST APIs, queues and jobs, configuration and `.env`, Blade and frontend, naming conventions and code style. The examples use the current Laravel application structure (middleware, exceptions and routing configured in `bootstrap/app.php`) and modern PHP: enums, readonly properties, constructor promotion and `match`.
 
@@ -19,10 +15,12 @@ Covers architecture and controllers, validation and Form Requests, Eloquent and 
 ## Table of contents
 
 - [Who this is for](#who-this-is-for)
+- [Features](#features)
 - [How each practice is written](#how-each-practice-is-written)
 - [Chapters](#chapters)
 - [All 74 Laravel best practices](#all-74-laravel-best-practices)
 - [How to use this guide](#how-to-use-this-guide)
+- [FAQ](#faq)
 - [Checks](#checks)
 - [Contributing](#contributing)
 - [See also](#see-also)
@@ -34,6 +32,14 @@ Covers architecture and controllers, validation and Form Requests, Eloquent and 
 - **Junior and mid-level Laravel developers** who know the basics and want to write code that a senior developer would approve in code review.
 - **Team leads** who want a shared reference to link to in pull request comments ("see practice 20").
 - **Developers coming from plain PHP or another framework** who want to learn the Laravel way of doing things.
+
+## Features
+
+- **74 practices in 12 chapters**: architecture, validation, Eloquent, performance, security, testing, APIs, queues, configuration, Blade, naming and code style.
+- **Same format every time**: rule, why, ❌ bad code and ✅ good code.
+- **Current Laravel structure**: middleware, exceptions and routing configured in `bootstrap/app.php`, plus enums, readonly properties, constructor promotion and `match`.
+- **Syntax-checked code**: every PHP block passes `php -l`, on PHP 8.3 and 8.4 in CI.
+- **Stable anchors** for every practice, so you can link to one in a code review comment.
 
 ## How each practice is written
 
@@ -183,6 +189,28 @@ The PHP examples are short and focused. Snippets that show a single method belon
 - **Refactoring an older project:** start with the [Security](docs/05-security.md) chapter, then turn on `Model::preventLazyLoading()` in development to find N+1 queries.
 
 These are guidelines, not laws. Each practice explains *why*, so you can decide when breaking it is the right call. When in doubt, the [official Laravel documentation](https://laravel.com/docs) is the source of truth.
+
+## FAQ
+
+### Which Laravel and PHP versions does the guide cover?
+
+Laravel 12 and Laravel 13. Laravel 13 needs PHP 8.3 or newer and Laravel 12 needs PHP 8.2 or newer, so PHP 8.3+ covers both, and the code blocks are checked with `php -l` on PHP 8.3 and 8.4.
+
+### How do I fix N+1 queries in Laravel?
+
+When you access a relationship for every model in a list, load it up front with `with()` (or `load()` on an existing collection). With 50 posts that turns 51 queries into 2. See [practice 20](docs/04-performance.md#20-eager-load-relationships-to-avoid-n1-queries), and [practice 21](docs/04-performance.md#21-prevent-lazy-loading-in-development) to catch them in development.
+
+### Why should I only call `env()` inside config files?
+
+After `php artisan config:cache` (which `php artisan optimize` also runs), Laravel stops loading `.env` and `env()` returns `null` outside the config files. Read the value with `config()` everywhere else. See [practice 52](docs/09-config-and-env.md#52-only-call-env-inside-config-files).
+
+### Is this the same as alexeymezenin/laravel-best-practices?
+
+No. That is a different, much older and more widely used project with a similar name. This guide is independent, with its own text, structure and examples, and is not affiliated with it. See [See also](#see-also).
+
+### Can I use the code examples in my own project?
+
+Yes. The code examples and scripts are MIT licensed, so you can use them without attribution. The text is CC BY 4.0, so you can share and adapt it with credit.
 
 ## Checks
 
