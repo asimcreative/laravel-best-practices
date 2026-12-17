@@ -2,13 +2,7 @@
 
 **74 practical Laravel best practices for Laravel 12 and Laravel 13**, each with the rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example you can copy into your project.
 
-[![CI](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml)
-[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
-[![Laravel 12 | 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs)
-[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4.svg?logo=php&logoColor=white)](https://laravel.com/docs/13.x/upgrade)
-[![Practices: 74](https://img.shields.io/badge/practices-74-success.svg)](#table-of-contents)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![CI](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml) [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE) [![Laravel 12 | 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs) [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4.svg?logo=php&logoColor=white)](https://laravel.com/docs/13.x/upgrade) [![Practices: 74](https://img.shields.io/badge/practices-74-success.svg)](#table-of-contents) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Covers architecture and controllers, validation and Form Requests, Eloquent and database design, performance, security, testing, REST APIs, queues and jobs, configuration and `.env`, Blade and frontend, naming conventions and code style. The examples use the current Laravel application structure (middleware, exceptions and routing configured in `bootstrap/app.php`) and modern PHP: enums, readonly properties, constructor promotion and `match`.
 
