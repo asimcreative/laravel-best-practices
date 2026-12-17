@@ -2,6 +2,7 @@
 
 **74 practical Laravel best practices for Laravel 12 and Laravel 13**, each with the rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example you can copy into your project.
 
+[![CI](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 [![Laravel 12 | 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs)
