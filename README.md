@@ -2,6 +2,7 @@
 
 **74 practical Laravel best practices for Laravel 12 and Laravel 13**, each with the rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example you can copy into your project.
 
+[![CI](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-best-practices/actions/workflows/ci.yml)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 [![Laravel 12 | 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs)
@@ -11,7 +12,7 @@
 
 Covers architecture and controllers, validation and Form Requests, Eloquent and database design, performance, security, testing, REST APIs, queues and jobs, configuration and `.env`, Blade and frontend, naming conventions and code style. The examples use the current Laravel application structure (middleware, exceptions and routing configured in `bootstrap/app.php`) and modern PHP: enums, readonly properties, constructor promotion and `match`.
 
-**PHP version:** Laravel 13 needs PHP 8.3 or newer and Laravel 12 needs PHP 8.2 or newer, so PHP 8.3+ covers both. The code blocks are syntax-checked with `php -l` on PHP 8.3.
+**PHP version:** Laravel 13 needs PHP 8.3 or newer and Laravel 12 needs PHP 8.2 or newer, so PHP 8.3+ covers both. The code blocks are syntax-checked with `php -l` on PHP 8.3 and 8.4 in CI.
 
 > **Looking for alexeymezenin/laravel-best-practices?** That is a different, much older and more widely used project with a similar name. This guide is independent and not affiliated with it. See [See also](#see-also).
 
