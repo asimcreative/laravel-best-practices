@@ -12,7 +12,7 @@
 
 Covers architecture and controllers, validation and Form Requests, Eloquent and database design, performance, security, testing, REST APIs, queues and jobs, configuration and `.env`, Blade and frontend, naming conventions and code style. The examples use the current Laravel application structure (middleware, exceptions and routing configured in `bootstrap/app.php`) and modern PHP: enums, readonly properties, constructor promotion and `match`.
 
-**PHP version:** Laravel 13 needs PHP 8.3 or newer and Laravel 12 needs PHP 8.2 or newer, so PHP 8.3+ covers both. The code blocks are syntax-checked with `php -l` on PHP 8.3.
+**PHP version:** Laravel 13 needs PHP 8.3 or newer and Laravel 12 needs PHP 8.2 or newer, so PHP 8.3+ covers both. The code blocks are syntax-checked with `php -l` on PHP 8.3 and 8.4 in CI.
 
 > **Looking for alexeymezenin/laravel-best-practices?** That is a different, much older and more widely used project with a similar name. This guide is independent and not affiliated with it. See [See also](#see-also).
 
