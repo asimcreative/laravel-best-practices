@@ -9,7 +9,10 @@
 // 4. Practices in docs/ are numbered 1, 2, 3, ... without gaps across chapters,
 //    and each one has a Rule, a Why, a Bad example and a Good example,
 //    each example followed by at least one code block.
-// 5. Every chapter is linked from the README.
+// 5. Every chapter is linked from the README, the README's chapter table shows
+//    each chapter's real practice range, its one-line list has every practice
+//    with the same number, title and file, and every practice count in the
+//    README (title, badge, headings) matches the total.
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -169,6 +172,7 @@ for (const file of files) {
 // 4. Practice structure
 const chapters = files.filter((file) => toRel(file).startsWith('docs/'));
 const perChapter = [];
+const allPractices = [];
 let expected = 1;
 for (const file of chapters) {
   const rel = toRel(file);
@@ -180,6 +184,7 @@ for (const file of chapters) {
     if (match) practices.push({ number: Number(match[1]), title: match[2], start: i });
   });
   perChapter.push([rel, practices.length, practices[0]?.number, practices.at(-1)?.number]);
+  for (const practice of practices) allPractices.push({ ...practice, rel });
 
   practices.forEach((practice, index) => {
     const label = `${rel}:${practice.start + 1}: practice ${practice.number}`;
@@ -212,6 +217,30 @@ const readme = sources.get(join(root, 'README.md')) ?? '';
 for (const file of chapters) {
   const rel = toRel(file);
   if (!readme.includes(`](${rel})`)) problems.push(`README.md does not link to ${rel}`);
+}
+
+const total = allPractices.length;
+for (const [rel, count, first, last] of perChapter) {
+  if (!count) continue;
+  const row = readme.match(new RegExp(`^\\|[^|\\n]*\\|\\s*\\[[^\\]]*\\]\\(${rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)\\s*\\|\\s*(\\d+)-(\\d+)\\s*\\|`, 'm'));
+  if (!row) problems.push(`README.md: the chapter table has no practice range for ${rel}`);
+  else if (Number(row[1]) !== first || Number(row[2]) !== last) problems.push(`README.md: the chapter table says ${rel} has practices ${row[1]}-${row[2]}, it has ${first}-${last}`);
+}
+const listed = new Map();
+for (const match of readme.matchAll(/^- \[(\d+)\. (.+)\]\((docs\/[^)#]+)#[^)]+\)\s*$/gm)) listed.set(Number(match[1]), { title: match[2], rel: match[3] });
+for (const practice of allPractices) {
+  const item = listed.get(practice.number);
+  if (!item) problems.push(`README.md: practice ${practice.number} is missing from the one-line list`);
+  else if (item.title !== practice.title || item.rel !== practice.rel) {
+    problems.push(`README.md: the one-line list has "${practice.number}. ${item.title}" (${item.rel}), the chapter has "${practice.title}" (${practice.rel})`);
+  }
+}
+for (const number of listed.keys()) {
+  if (!allPractices.some((practice) => practice.number === number)) problems.push(`README.md: the one-line list has practice ${number}, which does not exist`);
+}
+for (const match of readme.matchAll(/\b(\d+)(?=(?: practical)?(?: Laravel)? best practices\b| practices in\b)|practices-(\d+)-|Practices: (\d+)/gi)) {
+  const value = Number(match[1] ?? match[2] ?? match[3]);
+  if (value !== total) problems.push(`README.md: says "${match[0]}", the chapters have ${total} practices`);
 }
 
 console.log('Practices per chapter:');

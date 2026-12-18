@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `npm test` now checks the README against the chapters: the practice range of each chapter in the table, the number, title and chapter of every entry in the one-line list, and every "74 practices" count (title, badge and headings). Adding, renaming or moving a practice can no longer leave the README out of date.
+
 ## [1.0.1] - 2026-12-16
 
 ### Fixed
