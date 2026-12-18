@@ -220,7 +220,7 @@ The repository has two dependency-free Node.js scripts (Node 18+):
 npm test
 ```
 
-- `scripts/check.mjs` verifies that every relative link and `#anchor` in the Markdown files resolves, that the required files exist, that practices are numbered without gaps, and that each practice has a rule, a why, a bad and a good example.
+- `scripts/check.mjs` verifies that every relative link and `#anchor` in the Markdown files resolves, that the required files exist, that practices are numbered without gaps, that each practice has a rule, a why, a bad and a good example, and that this README's chapter table, one-line list and practice counts match the chapters.
 - `scripts/lint-php.mjs` extracts every fenced `php` code block and runs `php -l` on it. Snippets that only contain methods are linted inside a wrapper class, and snippets that only contain array entries (rules, casts, config) inside an array. If PHP is not installed, this step is skipped with a warning.
 
 ## Contributing
