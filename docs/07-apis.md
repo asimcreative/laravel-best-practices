@@ -189,13 +189,13 @@ public function index(Request $request): AnonymousResourceCollection
     $orders = $request->user()
         ->orders()
         ->latest()
-        ->paginate(min($request->integer('per_page', 20), 100));
+        ->paginate(max(1, min($request->integer('per_page', 20), 100)));
 
     return OrderResource::collection($orders);
 }
 ```
 
-Cap the page size the client can request (here at 100) so nobody can ask for a million rows in one call. For infinite scroll or very large tables, `cursorPaginate()` avoids slow `OFFSET` queries.
+Cap the page size the client can request (here at 100) so nobody can ask for a million rows in one call. Set a lower bound too: with `min()` alone, `?per_page=-1` passes a negative limit, which the query builder ignores, so the query runs without a `LIMIT`. Depending on the database that is a 500 error or the whole table. For infinite scroll or very large tables, `cursorPaginate()` avoids slow `OFFSET` queries.
 
 ---
 

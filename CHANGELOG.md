@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- Practice 43 (API pagination): the example capped `per_page` at 100 but let a negative value through, which removes the `LIMIT` from the query. It now has a lower bound of 1 as well.
 - Practice 26 (caching): the example cached an Eloquent collection, which comes back as `__PHP_Incomplete_Class` in a new Laravel 13 application, where `serializable_classes` is `false`. It now caches an array, and the text explains the setting.
 
 ## [1.0.1] - 2026-12-16
