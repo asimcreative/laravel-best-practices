@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format foll
 
 - `npm test` now checks the README against the chapters: the practice range of each chapter in the table, the number, title and chapter of every entry in the one-line list, and every "74 practices" count (title, badge and headings). Adding, renaming or moving a practice can no longer leave the README out of date.
 
+### Fixed
+
+- Practice 26 (caching): the example cached an Eloquent collection, which comes back as `__PHP_Incomplete_Class` in a new Laravel 13 application, where `serializable_classes` is `false`. It now caches an array, and the text explains the setting.
+
 ## [1.0.1] - 2026-12-16
 
 ### Fixed
