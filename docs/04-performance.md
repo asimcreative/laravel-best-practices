@@ -263,7 +263,8 @@ public function index(): View
         return Order::selectRaw('DATE(created_at) as day, SUM(total) as revenue')
             ->where('created_at', '>=', now()->subDays(30))
             ->groupBy('day')
-            ->get();
+            ->get()
+            ->toArray(); // cache plain data, not model objects
     });
 
     return view('dashboard', compact('stats'));
@@ -291,6 +292,8 @@ composer install --no-dev --optimize-autoloader
 php artisan migrate --force
 php artisan optimize
 ```
+
+Cache arrays, strings and numbers rather than models, collections or other objects. New Laravel 13 applications set `'serializable_classes' => false` in `config/cache.php`, so a cached object comes back as an unusable `__PHP_Incomplete_Class`. If you do need to cache an object, list its class there (`'serializable_classes' => [Money::class]`).
 
 After `config:cache` (part of `optimize`), `env()` returns `null` outside config files. See [practice 52](09-config-and-env.md#52-only-call-env-inside-config-files).
 
